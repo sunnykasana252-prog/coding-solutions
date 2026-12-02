@@ -65,15 +65,45 @@ xxxxyyzzzz
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T14:51:36.160Z  
+**Submitted:** 2026-12-02T14:52:39.160Z  
 
 ```c_cpp
+
 #include <bits/stdc++.h>
 using namespace std;
 
 int main() {
-	// your code goes here
+    int t;
+    cin >> t;
 
+    while (t--) {
+        int n;
+        cin >> n;
+
+        string s;
+        cin >> s;
+
+        int ans = 0;
+        int count = 1;
+
+        for (int i = 1; i < n; i++) {
+
+            if (s[i] == s[i - 1]) {
+                count++;
+            }
+            else {
+                ans += count / 3;
+                count = 1;
+            }
+        }
+
+        // Count the last group
+        ans += count / 3;
+
+        cout << ans << endl;
+    }
+
+    return 0;
 }
 
 ```
