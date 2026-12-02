@@ -63,23 +63,49 @@ In the end, $3$ lamps are on.
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T14:47:19.679Z  
+**Submitted:** 2026-12-02T14:48:17.884Z  
 
 ```c_cpp
+
 #include <bits/stdc++.h>
 using namespace std;
 
 int main() {
-	int t;
-	cin>>t;
-	while(t--){
-	    int a;
-	    for(int i=0;i<t;i++){
-	        if(a%t==0){
-	            
-	        }
-	    }
-	}
+    int t;
+    cin >> t;
+
+    while (t--) {
+        int n;
+        cin >> n;
+
+        int a[105] = {0};
+
+        for (int k = 1; k <= n; k++) {
+
+            // Step 1: Toggle multiples of k
+            for (int j = k; j <= n; j += k) {
+                a[j] = 1 - a[j];
+            }
+
+            // Step 2: If lamp k is ON, toggle k+1
+            if (a[k] == 1 && k + 1 <= n) {
+                a[k + 1] = 1 - a[k + 1];
+            }
+        }
+
+        // Step 3: Count ON lamps
+        int count = 0;
+
+        for (int i = 1; i <= n; i++) {
+            if (a[i] == 1) {
+                count++;
+            }
+        }
+
+        cout << count << endl;
+    }
+
+    return 0;
 }
 
 ```
