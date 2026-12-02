@@ -2,6 +2,14 @@
 using namespace std;
 
 int main() {
-	// your code goes here
+	int a,b,c;
+	cin>>a>>b>>c;
+	
+	if(a>=35&&b>=35&&c>=35&&(a+b+c>=120)){
+	    cout<<"PASS"<<endl;
+	}
+	else{
+	    cout<<"FAIL"<<endl;
+	}
 
 }
