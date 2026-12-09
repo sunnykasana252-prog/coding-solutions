@@ -3,15 +3,5 @@ using namespace std;
 
 int main() {
 	// your code goes here
-	int g,r,t;
-	cin>>g>>r>>t;
-	
-     int x=t%(g+r);
-     if(x<g){
-         cout<<"Green"<<endl;
-     }
-     else{
-         cout<<"Red"<<endl;
-     }
-     
+
 }
