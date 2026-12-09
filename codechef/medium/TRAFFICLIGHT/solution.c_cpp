@@ -6,7 +6,7 @@ int main() {
 	int g,r,t;
 	cin>>g>>r>>t;
 	
-     int x=(g+r)%t;
+     int x=t%(g+r);
      if(x<g){
          cout<<"Green"<<endl;
      }
