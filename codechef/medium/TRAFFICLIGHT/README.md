@@ -61,36 +61,15 @@ The light is green from time $0$ until time $3$, red from time $3$ until time $7
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T14:40:16.475Z  
+**Submitted:** 2026-12-09T14:44:54.259Z  
 
 ```c_cpp
-
 #include <bits/stdc++.h>
 using namespace std;
 
 int main() {
-    int T;
-    cin >> T;
+	// your code goes here
 
-    while (T--) {
-        int N;
-        cin >> N;
-
-        int mn = INT_MAX;
-        int ans = 0;
-
-        for (int i = 0; i < N; i++) {
-            int x;
-            cin >> x;
-
-            mn = min(mn, x);
-            ans += mn;
-        }
-
-        cout << ans << endl;
-    }
-
-    return 0;
 }
 
 ```
