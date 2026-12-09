@@ -56,15 +56,39 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T14:41:05.673Z  
+**Submitted:** 2026-12-09T14:41:33.021Z  
 
 ```c_cpp
+
 #include <bits/stdc++.h>
 using namespace std;
 
 int main() {
-	// your code goes here
+    int T;
+    cin >> T;
 
+    while (T--) {
+        int N;
+        cin >> N;
+
+        int A[101];
+        int mn = INT_MAX;
+
+        for (int i = 0; i < N; i++) {
+            cin >> A[i];
+            mn = min(mn, A[i]);
+        }
+
+        int ans = 0;
+
+        for (int i = 0; i < N; i++) {
+            ans += min(A[i], 2 * mn);
+        }
+
+        cout << ans << endl;
+    }
+
+    return 0;
 }
 
 ```
