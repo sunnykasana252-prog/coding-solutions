@@ -9,21 +9,20 @@ static bool cmp(pair<int,char>x,pair<int,char>y){
         char c=s[i];
         m[c]=m[c]+1;
          }
-         vector<pair<int,char>>vp;
+         priority_queue<pair<int,char>>pq;
          for(auto i:m){
-            vp.push_back({i.second,i.first});
-         }
-         sort(vp.begin(),vp.end(),cmp);
-         string ans;
-         for(int i=0;i<vp.size();i++){
-            pair<int,char>p;
-            p=vp[i];
-            char c=p.second;
-            int f=p.first;
-            for(int j=1;j<=f;j++){
-                ans.push_back(c);
-            }
-
+            pq.push({i.second,i.first});
+         } 
+       string ans;
+         while(!pq.empty()){
+      pair<int,char>p;
+   p=pq.top();
+      pq.pop();
+      char c=p.second;
+      int f=p.first;
+      for(int j=1;j<=f;j++)
+        ans.push_back(c);
+      
          }
          return ans;
     }
