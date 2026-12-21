@@ -52,9 +52,9 @@ Note that 'A' and 'a' are treated as two different characters.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 3 ms (beats 69.91%)  
+**Runtime:** 6 ms (beats 24.27%)  
 **Memory:** 10.8 MB (beats 67.15%)  
-**Submitted:** 2026-12-21T08:00:45.090Z  
+**Submitted:** 2026-12-21T08:19:03.504Z  
 
 ```cpp
 class Solution {
@@ -68,21 +68,20 @@ static bool cmp(pair<int,char>x,pair<int,char>y){
         char c=s[i];
         m[c]=m[c]+1;
          }
-         vector<pair<int,char>>vp;
+         priority_queue<pair<int,char>>pq;
          for(auto i:m){
-            vp.push_back({i.second,i.first});
-         }
-         sort(vp.begin(),vp.end(),cmp);
-         string ans;
-         for(int i=0;i<vp.size();i++){
-            pair<int,char>p;
-            p=vp[i];
-            char c=p.second;
-            int f=p.first;
-            for(int j=1;j<=f;j++){
-                ans.push_back(c);
-            }
-
+            pq.push({i.second,i.first});
+         } 
+       string ans;
+         while(!pq.empty()){
+      pair<int,char>p;
+   p=pq.top();
+      pq.pop();
+      char c=p.second;
+      int f=p.first;
+      for(int j=1;j<=f;j++)
+        ans.push_back(c);
+      
          }
          return ans;
     }
